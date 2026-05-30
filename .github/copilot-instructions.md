@@ -38,6 +38,15 @@ Properties. No MUI. Designed to be publishable and usable without any external t
 - Storybook 8 for visual development
 - No MUI, no proprietary dependencies
 
+## Cross-agent behavior guardrails (Karpathy baseline)
+
+Apply these defaults on every task unless a stricter repo rule overrides them.
+
+1. **Think before coding.** State assumptions. If multiple interpretations exist, present them and ask when uncertain.
+2. **Simplicity first.** Implement the minimum solution that satisfies the request. Do not add speculative abstraction, configurability, or extra features.
+3. **Surgical changes.** Touch only what is required for the request. Avoid unrelated refactors, formatting drift, or drive-by cleanup.
+4. **Goal-driven execution.** Define verifiable success criteria and close the loop with checks (tests, lint, typecheck, or explicit validation).
+
 ## Brand identity — the Giselle mango tree
 
 The Giselle ecosystem is named after the Filipino partner of the author. The Philippine national fruit is the Carabao mango — both the logo mark and the ecosystem metaphor.
@@ -86,13 +95,13 @@ decision guide (Phase A: CSS Modules → Phase B: Tailwind v4 when warranted).
 
 ## Current components
 
-| Component | File | Status |
-|-----------|------|--------|
-| `Button` | `src/components/button.tsx` | ✅ Shipped — with `asChild`/`Slot` |
-| `ThemeProvider` | `src/components/theme-provider.tsx` | ✅ Shipped |
-| `useTheme` hook | `src/hooks/use-theme.ts` | ✅ Shipped |
-| `cn()` utility | `src/utils/cn.ts` | ✅ Shipped |
-| Token styles | `src/styles.css` | ✅ Shipped — light + dark mode CSS vars |
+| Component       | File                                | Status                                  |
+| --------------- | ----------------------------------- | --------------------------------------- |
+| `Button`        | `src/components/button.tsx`         | ✅ Shipped — with `asChild`/`Slot`      |
+| `ThemeProvider` | `src/components/theme-provider.tsx` | ✅ Shipped                              |
+| `useTheme` hook | `src/hooks/use-theme.ts`            | ✅ Shipped                              |
+| `cn()` utility  | `src/utils/cn.ts`                   | ✅ Shipped                              |
+| Token styles    | `src/styles.css`                    | ✅ Shipped — light + dark mode CSS vars |
 
 ## File structure per component
 
@@ -113,11 +122,11 @@ Barrel export in `src/index.ts`. New components must be added to the barrel.
 
 ## Session bootstrap: where Copilot should look first
 
-| File | Purpose |
-|------|---------|
-| [`docs/styling-roadmap.md`](../docs/styling-roadmap.md) | Full styling strategy — Phase A (CSS Modules), Phase B (Tailwind), decision table |
-| [`src/styles.css`](../src/styles.css) | CSS Custom Property token definitions (light + dark mode) |
-| [`src/components/button.tsx`](../src/components/button.tsx) | Reference component — follow this pattern for new components |
+| File                                                        | Purpose                                                                           |
+| ----------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| [`docs/styling-roadmap.md`](../docs/styling-roadmap.md)     | Full styling strategy — Phase A (CSS Modules), Phase B (Tailwind), decision table |
+| [`src/styles.css`](../src/styles.css)                       | CSS Custom Property token definitions (light + dark mode)                         |
+| [`src/components/button.tsx`](../src/components/button.tsx) | Reference component — follow this pattern for new components                      |
 
 ### Next planned work (priority order)
 
@@ -189,9 +198,9 @@ unavailable in — the current MUI Core supported browser matrix.
 
 Treat the upstream MUI Core browser support matrix as the source of truth rather than
 duplicating specific version numbers in this file.
+
 ### Images and SVGs
 
 - No low-resolution raster images. Any raster asset must look sharp at >200 PPI.
 - SVG files must be optimised — no verbose metadata, no inline raster data.
 - If SVGs are added to Storybook or a demo app, run them through `svgo` before committing.
-
