@@ -29,7 +29,9 @@
     "build:styles": "mkdir -p dist && cp src/styles.css dist/styles.css",
     "typecheck": "tsc --noEmit",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "banned-content": "node scripts/check-banned-content.js",
+    "postinstall": "node scripts/setup-hooks.cjs"
   },
   "repository": {
     "type": "git",
